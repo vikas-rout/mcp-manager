@@ -1,0 +1,55 @@
+{
+  "name": "mcp-manager",
+  "displayName": "MCP Manager",
+  "description": "Manage MCP servers for VS Code, Claude Code, Cursor, Claude Desktop and Windsurf in one place: add, edit, switch on/off, check status, list tools, browse the MCP registry.",
+  "version": "0.1.0",
+  "publisher": "vikas-rout",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": { "type": "git", "url": "https://github.com/vikas-rout/mcp-manager" },
+  "engines": { "vscode": "^1.95.0" },
+  "categories": ["AI", "Other"],
+  "keywords": ["mcp", "model context protocol", "claude", "cursor", "copilot"],
+  "main": "./out/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [{ "id": "mcpManager", "title": "MCP Manager", "icon": "media/activity.svg" }]
+    },
+    "views": {
+      "mcpManager": [{ "type": "webview", "id": "mcpManager.sidebar", "name": "Servers" }]
+    },
+    "commands": [
+      { "command": "mcpManager.open", "title": "Open MCP Manager", "category": "MCP Manager", "icon": "$(link-external)" },
+      { "command": "mcpManager.add", "title": "Add MCP Server", "category": "MCP Manager", "icon": "$(add)" },
+      { "command": "mcpManager.refresh", "title": "Refresh", "category": "MCP Manager", "icon": "$(refresh)" },
+      { "command": "mcpManager.checkAll", "title": "Check All Servers", "category": "MCP Manager", "icon": "$(pulse)" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "mcpManager.add", "when": "view == mcpManager.sidebar", "group": "navigation@1" },
+        { "command": "mcpManager.refresh", "when": "view == mcpManager.sidebar", "group": "navigation@2" },
+        { "command": "mcpManager.open", "when": "view == mcpManager.sidebar", "group": "navigation@3" }
+      ]
+    },
+    "configuration": {
+      "title": "MCP Manager",
+      "properties": {
+        "mcpManager.autoCheck": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start each switched-on server once when the manager opens, to show its status and tools."
+        },
+        "mcpManager.clients": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["claude-code", "vscode", "cursor", "claude-desktop", "windsurf"] },
+          "default": ["claude-code", "vscode", "cursor", "claude-desktop", "windsurf"],
+          "description": "Which clients' config files to show."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "node ../scripts/build-vscode.mjs --production"
+  }
+}

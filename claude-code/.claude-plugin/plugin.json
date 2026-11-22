@@ -1,0 +1,10 @@
+{
+  "name": "mcp-manager",
+  "version": "0.1.0",
+  "description": "A pane to manage MCP servers for Claude Code, VS Code, Cursor, Claude Desktop and Windsurf: add, edit, switch on/off, check, per-tool switches, browse the MCP registry.",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "vikas-rout"
+  },
+  "homepage": "https://github.com/vikas-rout/mcp-manager"
+}

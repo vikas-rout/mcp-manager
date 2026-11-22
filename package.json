@@ -1,0 +1,27 @@
+{
+  "name": "mcp-manager-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "MCP Manager: manage MCP servers for Claude Code, VS Code, Cursor, Claude Desktop and Windsurf",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test core/test/*.test.ts",
+    "build:vscode": "node scripts/build-vscode.mjs",
+    "package:vscode": "node scripts/build-vscode.mjs --production && cd vscode && vsce package --no-dependencies -o ../dist/",
+    "sync:claude": "node scripts/sync-claude.mjs",
+    "build": "npm run sync:claude && npm run build:vscode",
+    "test:vscode": "npm run build:vscode && node vscode/test/runTest.mjs",
+    "check:servers": "tsx scripts/check-servers.ts",
+    "test:claude": "npm run sync:claude && claude plugin test claude-code"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@types/vscode": "^1.95.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

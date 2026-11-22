@@ -1,0 +1,11 @@
+{
+  "name": "mcp-manager",
+  "owner": { "name": "vikas-rout" },
+  "plugins": [
+    {
+      "name": "mcp-manager",
+      "source": "./claude-code",
+      "description": "A pane to manage MCP servers for Claude Code, VS Code, Cursor, Claude Desktop and Windsurf."
+    }
+  ]
+}
