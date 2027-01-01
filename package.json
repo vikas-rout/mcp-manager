@@ -1,7 +1,7 @@
 {
   "name": "mcp-manager-monorepo",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "MCP Manager: manage MCP servers for Claude Code, VS Code, Cursor, Claude Desktop and Windsurf",
   "license": "MIT",
   "scripts": {
@@ -18,10 +18,10 @@
   "devDependencies": {
     "@types/node": "^22.20.5",
     "@types/vscode": "^1.95.0",
-    "@vscode/test-electron": "^3.1.0",
+    "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
   }
 }
