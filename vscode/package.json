@@ -2,7 +2,7 @@
   "name": "mcp-manager",
   "displayName": "MCP Manager",
   "description": "Manage MCP servers for VS Code, Claude Code, Cursor, Claude Desktop and Windsurf in one place: add, edit, switch on/off, check status, list tools, browse the MCP registry.",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "publisher": "vikas-rout",
   "license": "MIT",
   "icon": "media/icon.png",
